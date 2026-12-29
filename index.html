@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Waste Collection Monitoring System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">PW</div>
+      <div>
+        <h1>Public Waste Collection Monitoring System</h1>
+        <p>Closed-Loop Municipal Waste Reporting &amp; Dispatch Prototype</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#report-section">Citizen Portal</a>
+      <a href="#admin-section">Admin Hub</a>
+      <a href="#log-section">Activity Log</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Live Metrics -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">TOTAL COMPLAINTS</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">PENDING DISPATCH</span>
+        <span class="stat-value pending-text" id="stat-pending">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">IN PROGRESS (FIELD CREW)</span>
+        <span class="stat-value progress-text" id="stat-progress">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">RESOLVED (VERIFIED)</span>
+        <span class="stat-value resolved-text" id="stat-resolved">0</span>
+      </div>
+    </section>
+
+    <!-- Stage 1 & 2: Citizen Report Submission -->
+    <section id="report-section" class="card">
+      <div class="card-header">
+        <h2>Citizen Complaint Submission</h2>
+        <span class="pill">Stage 1 &amp; 2: Geo-Tagged Report &amp; Validation</span>
+      </div>
+      <form id="complaint-form" class="form-grid">
+        <div class="form-group">
+          <label for="citizen-name">Citizen Name</label>
+          <input type="text" id="citizen-name" placeholder="e.g., Mithun Kumar" required />
+        </div>
+
+        <div class="form-group">
+          <label for="zone">Municipal Zone / Ward</label>
+          <select id="zone" required>
+            <option value="Ward 151 - Koramangala">Ward 151 - Koramangala</option>
+            <option value="Ward 80 - Indiranagar">Ward 80 - Indiranagar</option>
+            <option value="Ward 153 - Jayanagar">Ward 153 - Jayanagar</option>
+            <option value="Ward 177 - Bannerghatta Rd">Ward 177 - Bannerghatta Rd</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gps">Verified GPS Coordinates (Lat, Lng)</label>
+          <div class="input-inline">
+            <input type="text" id="gps" placeholder="12.9716, 77.5946" required />
+            <button type="button" id="fill-gps-btn" class="btn-secondary">Auto GPS</button>
+          </div>
+          <small class="hint">Equivalence check: valid coordinates within (-90..90, -180..180)</small>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Waste Photo Evidence (JPEG, max 2MB)</label>
+          <input type="file" id="photo" accept=".jpg,.jpeg,image/jpeg" />
+          <small class="hint">Boundary check: 0MB &lt; file &le; 2.0MB JPEG (optional for quick demo)</small>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description">Issue Description</label>
+          <input type="text" id="description" placeholder="e.g., Smart bin #14 overflowing near main bus stop" required />
+        </div>
+
+        <div class="form-actions full-width">
+          <button type="submit" class="btn-primary">Submit Complaint</button>
+          <span id="form-feedback" class="feedback"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Stage 3, 4 & 5: Admin Dispatch & Resolution Queue -->
+    <section id="admin-section" class="card">
+      <div class="card-header">
+        <h2>Admin Hub &amp; Field Crew Dispatch</h2>
+        <span class="pill">Stage 3–5: Pending &rarr; In Progress &rarr; Resolved</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Citizen &amp; Zone</th>
+              <th>GPS Location</th>
+              <th>Issue &amp; Evidence</th>
+              <th>Assigned Crew</th>
+              <th>Status</th>
+              <th>Workflow Action</th>
+            </tr>
+          </thead>
+          <tbody id="complaints-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Activity Log & Architecture Summary -->
+    <section id="log-section" class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>System Activity Log</h2>
+          <button type="button" id="reset-demo-btn" class="btn-danger">Reset Demo Data</button>
+        </div>
+        <ul id="activity-log" class="log-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Architecture &amp; QA Blueprint</h2>
+          <span class="pill">3-Tier Design</span>
+        </div>
+        <div class="about-list">
+          <p><strong>Operational Pipeline:</strong> Closed-loop verification from geo-tagged citizen upload to resolved photo closure.</p>
+          <p><strong>Database Cardinality:</strong> Citizen (1:1) Profile &middot; Citizen (1:N) Complaints &middot; Workers (N:N) Zones via <code>Worker_Zone_Map</code>.</p>
+          <p><strong>BDD Rule (citizen_complaint.feature):</strong> Validated GPS + &le;2MB JPEG generates a unique Complaint ID in <code>Pending</code> state and increments the regional ticket counter.</p>
+          <p><strong>Target ROI Benchmarks:</strong> 72% resolution time reduction &middot; 85–95% complaint closure rate.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
