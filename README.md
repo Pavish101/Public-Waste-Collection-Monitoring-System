@@ -5,7 +5,7 @@ Interactive web prototype demonstrating the closed-loop municipal waste reportin
 ## Team Members (AMC Engineering College - Dept. of CSE)
 - Mithun Kumar D C (1AX25CS066)
 - Nithin R (1AX25CS087)
-- Pavish (1AX25CS091)
+- Pavish (1AX25CS092)
 - Rahul G M (1AX25CS114)
 
 ## Key Features Demonstrated
