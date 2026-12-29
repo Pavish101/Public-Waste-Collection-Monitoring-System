@@ -16,3 +16,6 @@ Interactive web prototype demonstrating the closed-loop municipal waste reportin
 ## How to Run
 1. Download or clone this repository.
 2. Double-click `index.html` to open the application in any web browser.
+
+## Git Branching Demonstration
+This update demonstrates Git branching and version control for the Public Waste Collection Monitoring System.
